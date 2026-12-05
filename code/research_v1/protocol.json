@@ -1,0 +1,55 @@
+{
+  "protocol": "cora-baseline-v1",
+  "registered_bjt": "2026-12-02",
+  "dataset": "Planetoid Cora, public",
+  "archived_baseline_reference_pct": 82.4,
+  "test_gate": {
+    "candidate_mean_pct_at_least": 82.4,
+    "paired_improvement_pp_at_least": 0.5
+  },
+  "development_seeds": [
+    6100,
+    6101,
+    6102
+  ],
+  "confirmation_seeds": [
+    6110,
+    6111,
+    6112,
+    6113,
+    6114
+  ],
+  "max_epochs": 200,
+  "selection": "maximize mean validation accuracy; break ties by smaller hidden size, then lower numeric config index; per-run checkpoint uses earliest max validation accuracy",
+  "stages": "reference replay (validation only), matched base tuning, matched extension, independent-seed confirmation with validation diagnostics, frozen test scoring",
+  "reference_baseline": {
+    "family": "gcn",
+    "hidden": 16,
+    "dropout": 0.1,
+    "input_dropout": 0,
+    "input_normalize": false,
+    "optimizer": "sgd",
+    "momentum": 0.9,
+    "lr": 0.1,
+    "wd": 0.002
+  },
+  "base_grid": {
+    "hidden": [
+      16,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.5
+    ],
+    "lr": 0.01,
+    "wd": 0.0005,
+    "input_dropout": 0,
+    "input_normalize": true,
+    "appnp": {
+      "K": 10,
+      "alpha": 0.1
+    }
+  },
+  "data_firewall": "No test label reads by scoring code before explicit frozen phase; no repeated public test tuning; all outcomes archived."
+}
