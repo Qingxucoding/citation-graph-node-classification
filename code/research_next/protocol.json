@@ -1,0 +1,25 @@
+{
+  "study": "cora-gcnii-3pp-v1",
+  "date": "2026-12-02 Asia/Shanghai",
+  "gate_pp": 3,
+  "development_seeds": [
+    6200,
+    6201,
+    6202
+  ],
+  "confirmation_seeds": [
+    6210,
+    6211,
+    6212,
+    6213,
+    6214
+  ],
+  "cohort_seed": 20261202,
+  "primary_size": 600,
+  "reserve_size": 468,
+  "max_epochs": 800,
+  "eval_every": 5,
+  "min_epochs": 250,
+  "patience": 160,
+  "validation_admission_pp": 1.25
+}
